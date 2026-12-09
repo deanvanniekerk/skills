@@ -16,7 +16,7 @@ Take one spec from code to a committed, reviewed and verified branch: implementa
 
 **Again on the same branch.** When the branch already holds work this skill reviewed, as when later decisions reach the same fixer and PR, implement the new part and review only it: the fixed point is the branch's head when this run starts (`git rev-parse HEAD` before changing code). The report repeats the earlier runs' Deviations and Follow-ups beside the new ones, since the caller rewrites the PR body from it.
 
-**Reviewer.** Before changing code, confirm you can start the reviewer: a Codex GPT Sol sub-agent, the newest model of that name the host lists, unless the user or the project's `AGENTS.md` names another. In T3 Code, `orchestrator_capabilities` lists it as a `delegate_task` target; in Codex, it is a sub-agent you spawn on that model. A CLI run from a shell is not a sub-agent. Locate the installed `code-review` skill too. Either missing stops the work with what is missing, unless the spec asks only for comments, formatting, or prose that changes no procedure, which skips the review round.
+**Reviewer.** Before changing code, confirm you can start the reviewer: a Codex GPT Sol sub-agent at reasoning effort `high`, the newest model of that name the host lists, unless your brief, the user or the project's `AGENTS.md` names another model or effort (the first of those three to name one wins). In T3 Code, `orchestrator_capabilities` lists it as a `delegate_task` target; in Codex, it is a sub-agent you spawn on that model. A CLI run from a shell is not a sub-agent. Locate the installed `code-review` skill too. Either missing stops the work with what is missing, unless the spec asks only for comments, formatting, or prose that changes no procedure, which skips the review round.
 
 ## Autonomy
 
@@ -36,7 +36,7 @@ Prune the tests you added or changed; when `prune-tests` is installed, judge the
 
 ## 2. Review
 
-Commit the work first: the reviewer compares committed `HEAD` with the fixed point. Then run one review round with one reviewer, at reasoning effort `high`, briefed to follow the `code-review` skill at the absolute path of its installed `SKILL.md`, with the repository path, the fixed point, the spec, and the already-decided list. Its findings come back to you; nothing is posted anywhere.
+Commit the work first: the reviewer compares committed `HEAD` with the fixed point. Then run one review round with one reviewer, briefed to follow the `code-review` skill at the absolute path of its installed `SKILL.md`, with the repository path, the fixed point, the spec, and the already-decided list. Its findings come back to you; nothing is posted anywhere.
 
 A diff that is only comments, formatting, or prose that changes no procedure skips the round; say so in the report.
 
