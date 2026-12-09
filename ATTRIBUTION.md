@@ -8,13 +8,15 @@ Dean van Niekerk maintains the eleven skills in this repository. Publication pre
 
 The inspected local installation recorded the `implement` folder Git tree hash `f07d230f645fc9ac390cf13a450bbff12ad791a3`. This identifies the audited installation, not a promise of compatibility with every future upstream release.
 
+`tackle-issue`'s `review-brief.md` adapts the Standards and Spec axes of [Matt Pocock's code-review skill](https://github.com/mattpocock/skills): the split into those two axes, the Spec axis's questions, and the Standards axis's report of a quoted rule beside the hunk. Until the brief owned all three axes, the reviewer followed `code-review` itself, with its code-smell baseline, which the brief leaves out. The audited `code-review` folder hash was `d8e341cee7980127dddda05159bedf25dc853615`. The same MIT notice covers it.
+
 ## External dependencies
 
 | Author/project | Skills used | Relationship |
 | --- | --- | --- |
-| [Matt Pocock](https://github.com/mattpocock/skills) | `tdd`, `code-review`, `codebase-design`, `setup-matt-pocock-skills`, `implement` | Installed separately; provide test discipline, local review, terminology, and project setup |
+| [Matt Pocock](https://github.com/mattpocock/skills) | `implement` | Installed separately; `quality-control`'s fixer follows it |
 
-The dependency audit on 13 October 2026 used these locally installed folder hashes:
+Earlier versions also depended on `tdd`, `code-review`, `codebase-design` and `setup-matt-pocock-skills`; none is required now. The dependency audit on 13 October 2026 recorded these folder hashes for them:
 
 | Skill | Recorded Git tree hash |
 | --- | --- |
