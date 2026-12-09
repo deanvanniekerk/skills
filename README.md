@@ -45,17 +45,18 @@ flowchart TD
     TI -->|"2 publish"| BI
     TI -->|"3 follow up"| BP
     IM -->|"one round, GPT Sol reviewer"| CR
-    IM -.->|"rubric, when installed"| PT
-    QC -->|"1 finder"| SR
+    IM -.->|"its rubric, when installed"| PT
+    QC -->|"step 1, finder"| SR
     SR -->|"findings file"| SC
-    SC --> BI
-    QC -->|"2 planner"| TP
-    QC -->|"3 tester per lane"| ET
-    QC -->|"4 fixer"| IM
-    BI --> BP
+    SC -->|"publish"| BI
+    SC -->|"follow up"| BP
+    QC -->|"step 3, planner"| TP
+    TP -->|"plan file"| ET
+    QC -->|"step 4, tester per lane"| ET
+    QC -->|"step 6, fixer"| IM
 ```
 
-Yellow skills are user-invoked only; an orchestrator's subagent reads them by path. Blue skills can also be started by an agent. `council` stands alone: it judges any plan, design or piece of work.
+Yellow skills are user-invoked only; an orchestrator's subagent reads them by path. The QC fixer publishes with `blast-it` and follows up with `babysit-pr` once `implement` is done, as `tackle-issue` does. Blue skills can also be started by an agent. `council` stands alone: it judges any plan, design or piece of work.
 
 ## Install
 

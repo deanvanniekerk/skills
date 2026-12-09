@@ -11,10 +11,10 @@ Take one spec from code to a committed, reviewed and verified branch: implementa
 ## Inputs
 
 - **Spec:** an issue or ticket URL, a file, or a list of fixes, each with its scenario. Read an issue's comments and the specifications it links with `gh`. Its Decisions bind.
-- **Branch:** a topic branch holding only this work. On the default branch, create one following the repository's naming conventions before changing code. Record its merge-base with the default branch as the fixed **base**.
+- **Branch:** a topic branch holding only this work. On the default branch or a detached HEAD, create one following the repository's naming conventions before changing code. The review's **fixed point** is the branch's merge-base with the default branch, recorded before you change code.
 - **Already decided:** a list from your brief, or nothing.
 
-**Again on the same branch.** When the branch already holds work this skill reviewed, as when later decisions reach the same fixer and PR, implement the new part and review only it: the fixed point is the head that last went through the review round, and everything else carries over.
+**Again on the same branch.** When the branch already holds work this skill reviewed, as when later decisions reach the same fixer and PR, implement the new part and review only it: the fixed point is the branch's head when this run starts (`git rev-parse HEAD` before changing code). The report repeats the earlier runs' Deviations and Follow-ups beside the new ones, since the caller rewrites the PR body from it.
 
 **Reviewer.** Before changing code, confirm you can start the reviewer: a Codex GPT Sol sub-agent, the newest model of that name the host lists, unless the user or the project's `AGENTS.md` names another. In T3 Code, `orchestrator_capabilities` lists it as a `delegate_task` target; in Codex, it is a sub-agent you spawn on that model. A CLI run from a shell is not a sub-agent. Locate the installed `code-review` skill too. Either missing stops the work with what is missing, unless the spec asks only for comments, formatting, or prose that changes no procedure, which skips the review round.
 
@@ -32,7 +32,7 @@ Implement the spec, testing at the public boundaries the change crosses. Run the
 
 Simplify the changed code: reuse the existing helpers it duplicates, collapse indirection, remove speculative generality, and keep logic at the altitude of its neighbors. Every cleanup is behavior-preserving and stays within the spec's files; record a cleanup that wants to reach further as a follow-up. Rerun the affected tests.
 
-Prune the tests you added or changed, by `prune-tests`'s rubric when it is installed. Delete a test whose only signal is churn or a failure another test already catches at the boundary that matters: a render that checks no contract, an assertion on a mock's own return value, a prop echoed back. Keep every test of behavior, a past bug, a contract, or logic with an independently known result. Rerun the affected tests.
+Prune the tests you added or changed; when `prune-tests` is installed, judge them by the **Rubric** in its `SKILL.md`, keeping to the tests this change added or changed. Delete a test whose only signal is churn or a failure another test already catches at the boundary that matters: a render that checks no contract, an assertion on a mock's own return value, a prop echoed back. Keep every test of behavior, a past bug, a contract, or logic with an independently known result. Rerun the affected tests.
 
 ## 2. Review
 
@@ -42,7 +42,7 @@ A diff that is only comments, formatting, or prose that changes no procedure ski
 
 ## 3. Fix and verify
 
-Verify each finding against the code. Fix one that is real and within the spec: a defect, a requirement missing or wrongly built, or a breach of a rule the repository documents in the code the change adds. Every P1 that holds up is fixed. Make the smallest change that removes it; a fix that deletes or narrows code beats one that adds a guard. Decline the rest with its reason, as a follow-up: a rare path outside the spec, a test that pins nothing, extra compatibility, a small cost. Rerun the affected tests and commit. The round runs once: read your own fixes rather than sending them back for review.
+Verify each finding against the code. Fix one that is real and within the spec: a defect, a requirement missing or wrongly built, or a breach of a rule the repository documents in the code the change adds. Every P1 that holds up and falls within the spec is fixed. Make the smallest change that removes it; a fix that deletes or narrows code beats one that adds a guard. Decline the rest with its reason, as a follow-up: a rare path outside the spec, a test that pins nothing, extra compatibility, a small cost. Rerun the affected tests and commit. The round runs once: read your own fixes rather than sending them back for review.
 
 Then merge the default branch and run the full verification.
 

@@ -9,7 +9,7 @@ license: MIT
 Take one PR to **ready**, on its latest head:
 
 - checks pass, or the repository has none;
-- the automated reviews that run on their own have finished; a repository whose recent PRs carry no automated review has none to wait for;
+- the automated reviews that run on their own have finished; a repository whose last five merged PRs carry no review, comment or reaction from a bot has none to wait for;
 - every review thread is answered and resolved;
 - the head contains the default branch, and GitHub reports it mergeable.
 
@@ -21,7 +21,7 @@ Merging stays a separate request.
 2. **Verify** each failure and finding against the code as it is now, including one raised on an older head. Rerun a failing check's own piece alone to tell a defect from a flake.
 3. **Fix** a finding that is real and within what the PR is for, with the smallest change that removes it; a fix that deletes or narrows code beats one that adds a guard. Decline the rest, as a follow-up: a rare path outside the PR's purpose, a test that pins nothing, extra compatibility, a small cost.
 4. **Push** the fixes as one update, having rerun what they touch. When the default branch has moved, merge it and rerun the repository's full verification first.
-5. **Reply** on each thread with the fix or the reason you declined, then resolve it.
+5. **Reply** on each thread with the fix or the reason you declined, then resolve it. Add each finding you declined as a follow-up to the PR body's **Follow-ups**, creating the section if needed, so it outlives the resolved thread.
 
 ## Waiting
 
