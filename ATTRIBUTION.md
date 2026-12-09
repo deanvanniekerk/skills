@@ -1,22 +1,24 @@
 # Attribution and dependencies
 
-Dean van Niekerk maintains the eleven skills in this repository. Publication preparation distinguished local custom skills from Skills CLI-managed upstream installations; the latter are deliberately not vendored into this collection.
+Dean van Niekerk maintains the thirteen skills in this repository. Publication preparation distinguished local custom skills from Skills CLI-managed upstream installations; the latter are deliberately not vendored into this collection.
 
 ## Adapted material
 
-`tackle-issue` originally incorporated the implementation instructions from [Matt Pocock's implement skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement). The public version retains the workflow's influence while revising pruning, commit order, dependency checks, review, and completion handling. Matt's copyright and MIT license are preserved in [the installed skill's license notice](skills/tackle-issue/LICENSE-MATT-POCOCK.txt).
+`implement` adapts [Matt Pocock's implement skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement), which `tackle-issue` incorporated before its implementation phase became `implement`. It revises pruning, commit order, dependency checks, review, and completion handling. Matt's copyright and MIT license are preserved in [its license notice](skills/implement/LICENSE-MATT-POCOCK.txt).
 
 The inspected local installation recorded the `implement` folder Git tree hash `f07d230f645fc9ac390cf13a450bbff12ad791a3`. This identifies the audited installation, not a promise of compatibility with every future upstream release.
 
-`tackle-issue`'s `review-brief.md` adapts the Standards and Spec axes of [Matt Pocock's code-review skill](https://github.com/mattpocock/skills): the split into those two axes, the Spec axis's questions, and the Standards axis's report of a quoted rule beside the hunk. Until the brief owned all three axes, the reviewer followed `code-review` itself, with its code-smell baseline, which the brief leaves out. The audited `code-review` folder hash was `d8e341cee7980127dddda05159bedf25dc853615`. The same MIT notice covers it.
+`code-review` adapts the Standards and Spec axes of [Matt Pocock's code-review skill](https://github.com/mattpocock/skills): the split into those two axes, pinning the fixed point, the Spec axis's questions, and the Standards axis's report of a quoted rule beside the hunk. It leaves out his code-smell baseline. The audited upstream folder hash was `d8e341cee7980127dddda05159bedf25dc853615`. His MIT notice is in [its license notice](skills/code-review/LICENSE-MATT-POCOCK.txt).
+
+Both replace the upstream skills of the same name: install one or the other.
 
 ## External dependencies
 
 | Author/project | Skills used | Relationship |
 | --- | --- | --- |
-| [Matt Pocock](https://github.com/mattpocock/skills) | `implement` | Installed separately; `quality-control`'s fixer follows it |
+| — | — | No skill in this collection depends on Matt Pocock's skills |
 
-Earlier versions also depended on `tdd`, `code-review`, `codebase-design` and `setup-matt-pocock-skills`; none is required now. The dependency audit on 13 October 2026 recorded these folder hashes for them:
+Earlier versions depended on Matt Pocock's `tdd`, `code-review`, `codebase-design`, `setup-matt-pocock-skills` and `implement`; none is required now. The dependency audit on 13 October 2026 recorded these folder hashes for them:
 
 | Skill | Recorded Git tree hash |
 | --- | --- |
