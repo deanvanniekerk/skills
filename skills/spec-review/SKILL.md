@@ -19,7 +19,7 @@ This is a review: it produces a findings file, and `spec-consolidate` applies it
 
 ## Steps
 
-1. **Read.** The spec, every ticket, every PR body, then the whole diff of the range. Read the repository's own conventions (`AGENTS.md`, `CLAUDE.md`, contributing and standards docs).
+1. **Read.** The spec, every ticket, every PR body with its Deviations and Follow-ups, then the whole diff of the range. Read the repository's own conventions (`AGENTS.md`, `CLAUDE.md`, contributing and standards docs).
 2. **Inventory.** List everything the range adds: functions, types, schemas, components, hooks, queries, constants, error codes, test helpers and fixtures. For each, find its siblings, first in the other tickets' code, then in the codebase before `<base>`. Done when every item on the list names its siblings, or says it has none.
 3. **Find the judo moves** in that inventory, using [Judo moves](#judo-moves). Rank them by how much code and how many concepts each one deletes.
 4. **Harmonise.** Read each ticket's code against its neighbours, using [Fit](#fit).

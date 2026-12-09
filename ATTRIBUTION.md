@@ -14,9 +14,7 @@ Both replace the upstream skills of the same name: install one or the other.
 
 ## External dependencies
 
-| Author/project | Skills used | Relationship |
-| --- | --- | --- |
-| — | — | No skill in this collection depends on Matt Pocock's skills |
+No skill in this collection depends on another author's skill. `implement` uses `prune-tests`'s rubric when it is installed, and every other dependency is listed in the depending skill's README.
 
 Earlier versions depended on Matt Pocock's `tdd`, `code-review`, `codebase-design`, `setup-matt-pocock-skills` and `implement`; none is required now. The dependency audit on 13 October 2026 recorded these folder hashes for them:
 

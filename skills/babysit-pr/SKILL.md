@@ -9,7 +9,7 @@ license: MIT
 Take one PR to **ready**, on its latest head:
 
 - checks pass, or the repository has none;
-- the automated reviews that run on their own have finished;
+- the automated reviews that run on their own have finished; a repository whose recent PRs carry no automated review has none to wait for;
 - every review thread is answered and resolved;
 - the head contains the default branch, and GitHub reports it mergeable.
 
