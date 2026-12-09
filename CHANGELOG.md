@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `implement`, `tackle-spec`, `quality-control`: a model or effort named in the brief that started the skill overrides a role's default, as one named by the user or `AGENTS.md` already did, and each passes the models its brief names on in the briefs it writes. An orchestrator above them, such as a private build skill, can now pin every role's model for a whole run.
 - Whole-collection review of how the skills call one another:
   - `implement` ends its report with **Deviations** and **Follow-ups**, and `tackle-issue` and the `quality-control` fixer carry both into the PR body. `spec-review` reads them, and `tackle-spec` and `quality-control` report them. Before this, a declined finding outside the issue was never seen again.
   - `implement` says how to confirm the GPT Sol reviewer per host, honours a reviewer named by the user or `AGENTS.md`, branches off the default branch first, and stops only when verification fails for a cause outside the change. A comments-only change no longer needs a reviewer. Run again on the same branch, it reviews only what that run adds, from the head it started on, and repeats the earlier Deviations and Follow-ups. Every P1 that holds up is fixed.
