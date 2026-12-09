@@ -12,7 +12,7 @@ The inspected local installation recorded the `implement` folder Git tree hash `
 
 | Author/project | Skills used | Relationship |
 | --- | --- | --- |
-| [Matt Pocock](https://github.com/mattpocock/skills) | `tdd`, `code-review`, `codebase-design`, `setup-matt-pocock-skills`, `implement` | Installed separately; provide test discipline, local review, terminology, and project setup |
+| [Matt Pocock](https://github.com/mattpocock/skills) | `implement` | Installed separately; `quality-control`'s fixer follows it |
 
 The dependency audit on 13 October 2026 used these locally installed folder hashes:
 
@@ -29,6 +29,7 @@ These are provenance records, not CLI version pins or end-to-end test results. C
 
 - [Theo Browne's tstack](https://github.com/t3dotgg/tstack) is the source of three ideas: `babysit-pr` waits on a watcher and holds a PR to the size its purpose needs, `blast-it` leads a PR body with the problem, and `council` is a generalised version of its council skill. No text is copied, and it is not required.
 - [thedotmack's babysit](https://github.com/thedotmack/claude-mem/tree/main/plugin/skills/babysit) and [Matt Pocock's pr](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr) were dependencies until `babysit-pr` and `blast-it`'s own body brief replaced them.
+- [Matt Pocock's code-review](https://github.com/mattpocock/skills) ran `tackle-issue`'s Standards and Spec axes, with its smell baseline, until `review-brief.md` briefed all three axes itself. `tdd`, `codebase-design` and `setup-matt-pocock-skills` were dependencies of earlier versions. None is required now.
 - [Matt Pocock's implement-spec](https://github.com/mattpocock/skills) inspired `tackle-spec`'s reading of tickets as a task graph worked by readiness. No text is copied, and it is not required.
 - [Cursor's thermo-nuclear code quality review](https://github.com/cursor/plugins/tree/main/thermos/skills/thermo-nuclear-code-quality-review) is the source of `spec-review`'s judo move and 1,000-line file bar, which `spec-consolidate` also judges findings by. No text is copied, and it is not required.
 - [OpenAI's yeet](https://github.com/openai/skills/tree/main/skills/.curated/yeet) is a related GitHub publishing workflow used in Dean's environment. `blast-it` is maintained separately; `yeet` is neither bundled nor required.
