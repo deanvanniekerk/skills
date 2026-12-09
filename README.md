@@ -18,6 +18,46 @@ Portable agent workflows for implementing, reviewing, publishing, and testing co
 | [tackle-spec](skills/tackle-spec/README.md) | Tackles every sub-issue of a spec in subagents, merging each PR, then runs quality-control (T3 Code) |
 | [council](skills/council/README.md) | Puts an idea, plan, UI, or piece of work before models from different providers, then revises it from their verdicts |
 
+## How the skills fit together
+
+```mermaid
+flowchart TD
+    classDef user fill:#fde68a,stroke:#b45309,color:#1f2937
+    classDef model fill:#dbeafe,stroke:#1d4ed8,color:#1f2937
+
+    TS["tackle-spec"]:::user
+    TI["tackle-issue"]:::model
+    IM["implement"]:::model
+    CR["code-review<br/>Standards · Spec · Defects"]:::model
+    PT["prune-tests"]:::model
+    BI["blast-it"]:::model
+    BP["babysit-pr"]:::model
+    QC["quality-control"]:::user
+    SR["spec-review"]:::user
+    SC["spec-consolidate"]:::user
+    TP["test-plan"]:::model
+    ET["execute-test-plan"]:::model
+    CO["council"]:::model
+
+    TS -->|"each ticket, in a subagent"| TI
+    TS -->|"after the last ticket"| QC
+    TI -->|"1 build"| IM
+    TI -->|"2 publish"| BI
+    TI -->|"3 follow up"| BP
+    IM -->|"one round, GPT Sol reviewer"| CR
+    IM -.->|"its rubric, when installed"| PT
+    QC -->|"step 1, finder"| SR
+    SR -->|"findings file"| SC
+    SC -->|"publish"| BI
+    SC -->|"follow up"| BP
+    QC -->|"step 3, planner"| TP
+    TP -->|"plan file"| ET
+    QC -->|"step 4, tester per lane"| ET
+    QC -->|"step 6, fixer"| IM
+```
+
+Yellow skills are user-invoked only; an orchestrator's subagent reads them by path. The QC fixer publishes with `blast-it` and follows up with `babysit-pr` once `implement` is done, as `tackle-issue` does. Blue skills can also be started by an agent. `council` stands alone: it judges any plan, design or piece of work.
+
 ## Install
 
 Requires Node.js and npm. Choose your skills and agent interactively:

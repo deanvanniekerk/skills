@@ -10,7 +10,7 @@ A test earns its maintenance cost by detecting a real regression. Judge the beha
 
 ## Steps
 
-1. **Scope and mode.** On a topic branch, inspect tests added or changed since the merge-base and existing tests of touched components. For a named path, inspect tests under that path. Include staged, unstaged, and untracked tests. An audit/recommendation request produces verdicts without edits; a prune/delete request or `tackle-issue` authorizes applying them. State the base and scope.
+1. **Scope and mode.** On a topic branch, inspect tests added or changed since the merge-base and existing tests of touched components. For a named path, inspect tests under that path. Include staged, unstaged, and untracked tests. An audit/recommendation request produces verdicts without edits; a prune/delete request or `implement` authorizes applying them. State the base and scope.
 2. **Establish the baseline.** Read the implementation and run the affected test command before deleting tests. Record existing failures. Use repository runner/concurrency limits. If tests cannot run, produce an audit and report the blocker; do not delete evidence you cannot verify.
 3. **Score every case.** Record **keep**, **prune**, or **investigate**, with the deciding rubric and evidence. A duplicate verdict names the surviving test and explains how it detects the same failure at the relevant boundary. Read test history when regression intent is unclear.
 4. **Apply.** In prune mode, delete only confirmed prune cases and their exclusively used helpers/fixtures. Keep investigate cases. Preserve a real regression or contract test until equivalent coverage exists; if replacement coverage is needed, create it and demonstrate it first within the authorized scope, or keep the original.

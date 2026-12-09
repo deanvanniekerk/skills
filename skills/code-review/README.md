@@ -8,6 +8,8 @@ Review a committed change since a fixed point on three axes, each in its own fre
 
 A finding belongs to the axis whose evidence it rests on (a documented rule, a spec line, or a failure trace), so no two axes report it. The spec bounds every finding; anything outside it comes back as a follow-up. The review changes no files.
 
+Code structure (duplication, smells, hazards a future edit would set off) is out of scope unless a documented rule covers it. In this collection it belongs to `spec-review`, run by `quality-control` across a spec's merged range.
+
 ## Install
 
 ```bash

@@ -5,10 +5,10 @@ Take one spec from code to a committed, reviewed and verified branch. The spec c
 ## Install
 
 ```bash
-npx skills@latest add deanvanniekerk/skills --skill implement code-review -g -a codex
+npx skills@latest add deanvanniekerk/skills --skill implement --skill code-review -g -a codex
 ```
 
-Requires Git, authenticated GitHub CLI for issue specs, the project's dependencies and verification commands, and a host that can start a Codex GPT Sol sub-agent for the review round: [T3 Code](https://github.com/pingdotgg/t3code) does from either provider, and Codex does natively. Plain Claude Code cannot, and the skill stops before changing code there.
+Requires Git, authenticated GitHub CLI for issue specs, the project's dependencies and verification commands, and a host that can start a Codex GPT Sol sub-agent for the review round: [T3 Code](https://github.com/pingdotgg/t3code) does from either provider, and Codex does natively. Plain Claude Code cannot, and the skill stops before changing code there, unless the change is only comments, formatting or prose, which skips the review round.
 
 This replaces Matt Pocock's `implement`; install one or the other, since both use the name.
 
@@ -29,6 +29,6 @@ Simplification is a behavior-preserving cleanup of the changed code. Pruning rem
 
 ## Expected result
 
-The head SHA, an implementation summary, Deviations, tests pruned, review findings by axis (fixed and declined, with reasons), follow-ups, and the full verification's results, or the step where it stopped.
+The head SHA, an implementation summary, tests pruned, review findings by axis (fixed and declined, with reasons), and the full verification's results, ending with the Deviations and Follow-ups the caller publishes; or the step where it stopped. Run again on the same branch, it reviews only the new commits.
 
 [Agent instructions](SKILL.md) · [Credits](CREDITS.md) · [Dean's MIT license](LICENSE.txt) · [Matt Pocock's MIT notice](LICENSE-MATT-POCOCK.txt)

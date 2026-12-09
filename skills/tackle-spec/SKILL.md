@@ -51,7 +51,7 @@ Read `quality-control`'s `SKILL.md` and follow it yourself, with the spec as its
 ## Report
 
 Tell the user:
-- each ticket, with its PR and merge commit;
+- each ticket, with its PR and merge commit, and the Follow-ups its PR body lists;
 - the decisions they made along the way, and the ones you made for them, each marked as yours;
 - `quality-control`'s report.
 

@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implement a spec on the current branch, then simplify, prune, commit, and run one `code-review` round with a Codex GPT Sol reviewer, fixing what holds up. Use when asked to implement an issue, a ticket, a spec or a list of fixes, and as the build step of `tackle-issue` and `quality-control`.
+description: Implement a spec on a topic branch and take it through one `code-review` round and the full verification, stopping before anything is pushed. Use when asked to implement a spec, a ticket or a list of fixes without publishing, and as the build step of `tackle-issue` and `quality-control`.
 license: MIT
 ---
 
@@ -11,14 +11,16 @@ Take one spec from code to a committed, reviewed and verified branch: implementa
 ## Inputs
 
 - **Spec:** an issue or ticket URL, a file, or a list of fixes, each with its scenario. Read an issue's comments and the specifications it links with `gh`. Its Decisions bind.
-- **Branch:** the current branch, holding only this work. Record its merge-base with the default branch as the fixed **base**.
+- **Branch:** a topic branch holding only this work. On the default branch or a detached HEAD, create one following the repository's naming conventions before changing code. The review's **fixed point** is the branch's merge-base with the default branch, recorded before you change code.
 - **Already decided:** a list from your brief, or nothing.
 
-Check before changing code that you can start a Codex GPT Sol sub-agent and can locate the installed `code-review` skill. Either missing stops the work with what is missing.
+**Again on the same branch.** When the branch already holds work this skill reviewed, as when later decisions reach the same fixer and PR, implement the new part and review only it: the fixed point is the branch's head when this run starts (`git rev-parse HEAD` before changing code). The report repeats the earlier runs' Deviations and Follow-ups beside the new ones, since the caller rewrites the PR body from it.
+
+**Reviewer.** Before changing code, confirm you can start the reviewer: a Codex GPT Sol sub-agent, the newest model of that name the host lists, unless the user or the project's `AGENTS.md` names another. In T3 Code, `orchestrator_capabilities` lists it as a `delegate_task` target; in Codex, it is a sub-agent you spawn on that model. A CLI run from a shell is not a sub-agent. Locate the installed `code-review` skill too. Either missing stops the work with what is missing, unless the spec asks only for comments, formatting, or prose that changes no procedure, which skips the review round.
 
 ## Autonomy
 
-Make routine implementation choices from the spec and the repository's guidance, and record them. Stop when the spec is materially ambiguous, credentials or tools are unavailable, or verification fails. Where the code shows the spec's plan wrong, depart from it and record why as a Deviation.
+Make routine implementation choices from the spec and the repository's guidance, and record them. Where the code shows the spec's plan wrong, depart from it and record why as a Deviation. Stop when the spec is materially ambiguous, credentials or tools are unavailable, or verification fails for a cause outside the change; a test the change breaks is yours to fix.
 
 Wait for your own long-running commands: run one that outlasts a single tool call in the background and wait on it with your harness's own way of waiting for background work.
 
@@ -30,17 +32,17 @@ Implement the spec, testing at the public boundaries the change crosses. Run the
 
 Simplify the changed code: reuse the existing helpers it duplicates, collapse indirection, remove speculative generality, and keep logic at the altitude of its neighbors. Every cleanup is behavior-preserving and stays within the spec's files; record a cleanup that wants to reach further as a follow-up. Rerun the affected tests.
 
-Prune the tests you added or changed. Delete a test that only renders, mirrors a mock's return value, or echoes a prop, and one whose failure another test already catches at the boundary that matters. Keep every test of behavior, a past bug, a contract, or logic with an independently known result. Rerun the affected tests.
+Prune the tests you added or changed; when `prune-tests` is installed, judge them by the **Rubric** in its `SKILL.md`, keeping to the tests this change added or changed. Delete a test whose only signal is churn or a failure another test already catches at the boundary that matters: a render that checks no contract, an assertion on a mock's own return value, a prop echoed back. Keep every test of behavior, a past bug, a contract, or logic with an independently known result. Rerun the affected tests.
 
 ## 2. Review
 
-Commit the work first: the reviewer compares committed `HEAD` with the base. Then run one review round with one reviewer: a fresh Codex GPT Sol sub-agent at reasoning effort `high`, the newest model of that name the host lists. Brief it to follow the `code-review` skill at the absolute path of its installed `SKILL.md`, with the repository path, the base as its fixed point, the spec, and the already-decided list. Its findings come back to you; nothing is posted anywhere.
+Commit the work first: the reviewer compares committed `HEAD` with the fixed point. Then run one review round with one reviewer, at reasoning effort `high`, briefed to follow the `code-review` skill at the absolute path of its installed `SKILL.md`, with the repository path, the fixed point, the spec, and the already-decided list. Its findings come back to you; nothing is posted anywhere.
 
 A diff that is only comments, formatting, or prose that changes no procedure skips the round; say so in the report.
 
 ## 3. Fix and verify
 
-Verify each finding against the code. Fix one that is real and within the spec: a defect in what it asks for, or a breach of a rule the repository documents, in the code it adds. Make the smallest change that removes it; a fix that deletes or narrows code beats one that adds a guard. Decline the rest with its reason, as a follow-up: a rare path outside the spec, a test that pins nothing, extra compatibility, a small cost. Rerun the affected tests and commit. The round runs once: read your own fixes rather than sending them back for review.
+Verify each finding against the code. Fix one that is real and within the spec: a defect, a requirement missing or wrongly built, or a breach of a rule the repository documents in the code the change adds. Every P1 that holds up and falls within the spec is fixed. Make the smallest change that removes it; a fix that deletes or narrows code beats one that adds a guard. Decline the rest with its reason, as a follow-up: a rare path outside the spec, a test that pins nothing, extra compatibility, a small cost. Rerun the affected tests and commit. The round runs once: read your own fixes rather than sending them back for review.
 
 Then merge the default branch and run the full verification.
 
@@ -48,4 +50,4 @@ Done when the spec is covered, the full verification passes on the merged head, 
 
 ## Report
 
-The head SHA, an implementation summary, Deviations with their reasons, tests pruned, the review's findings by axis, fixed and declined with reasons, its follow-ups, a skipped round with its reason, and the full verification's commands and results. State the step and reason if blocked.
+The head SHA, an implementation summary, tests pruned, the review's findings by axis, fixed and declined with reasons, a skipped round with its reason, and the full verification's commands and results. End with two lists the caller publishes: **Deviations**, each with its reason, and **Follow-ups**, from the review and your own work, one line each. State the step and reason if blocked.
