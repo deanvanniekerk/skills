@@ -12,6 +12,8 @@ Portable agent workflows for implementing, reviewing, publishing, and testing co
 | [prune-tests](skills/prune-tests/README.md) | Audits or removes low-value tests |
 | [blast-it](skills/blast-it/README.md) | Commits, pushes, and opens or updates a PR |
 | [babysit-pr](skills/babysit-pr/README.md) | Takes a PR through its checks and reviews until it is ready to merge |
+| [implement](skills/implement/README.md) | Implements a spec or list of fixes, then runs one code-review round and verifies; stops before publishing |
+| [code-review](skills/code-review/README.md) | Reviews a change since a fixed point on three axes: Standards, Spec and Defects |
 | [tackle-issue](skills/tackle-issue/README.md) | Takes an issue through implementation, review, and CI; stops before merging |
 | [tackle-spec](skills/tackle-spec/README.md) | Tackles every sub-issue of a spec in subagents, merging each PR, then runs quality-control (T3 Code) |
 | [council](skills/council/README.md) | Puts an idea, plan, UI, or piece of work before models from different providers, then revises it from their verdicts |
@@ -30,7 +32,7 @@ Use `-g` for global installation, `--skill <name>` for one skill, and `-a <agent
 npx skills@latest add deanvanniekerk/skills --skill test-plan -g -a codex
 ```
 
-`tackle-issue`, `quality-control` and `tackle-spec` need additional skills; see their linked READMEs for setup. Publishing and GitHub review require authenticated `gh`.
+`implement`, `tackle-issue`, `quality-control` and `tackle-spec` need additional skills; see their linked READMEs for setup. Publishing and GitHub review require authenticated `gh`.
 
 ## Use
 
@@ -41,6 +43,8 @@ Ask your agent:
 > Use execute-test-plan on that plan.
 
 > /quality-control on spec 40
+
+> /code-review since main, against issue 42
 
 > Use tackle-issue on issue 42.
 

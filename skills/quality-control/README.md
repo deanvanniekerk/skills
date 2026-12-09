@@ -17,8 +17,7 @@ npx skills@latest add deanvanniekerk/skills --skill quality-control -a codex -a 
 Install the skills it chains into the same project:
 
 ```bash
-npx skills@latest add deanvanniekerk/skills --skill spec-review --skill spec-consolidate --skill blast-it --skill babysit-pr --skill test-plan --skill execute-test-plan -a codex -a claude-code
-npx skills@latest add mattpocock/skills --skill implement -a codex -a claude-code
+npx skills@latest add deanvanniekerk/skills --skill spec-review --skill spec-consolidate --skill implement --skill code-review --skill blast-it --skill babysit-pr --skill test-plan --skill execute-test-plan -a codex -a claude-code
 ```
 
 Requires [T3 Code](https://github.com/pingdotgg/t3code) for its subagent, PR-watch, and pending-request tools, with Claude (Opus) and Codex (GPT Sol) providers available. Also requires authenticated `gh` with push and merge rights. It stops if a named model is unavailable rather than substituting another.

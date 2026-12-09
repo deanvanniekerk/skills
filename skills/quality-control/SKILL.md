@@ -23,7 +23,7 @@ You orchestrate; subagents do the work. Your own hands only brief, watch, decide
 
 Start each subagent with `delegate_task` and the target above: the newest model of that name `orchestrator_capabilities` lists, unless the user or the project's `AGENTS.md` names another. The finder, consolidator, planner and fixer get `isolation: "worktree"`. The tester runs where the plan's Environment section says: `isolation: "shared"` from the checkout it names, otherwise a worktree, one per lane. If a named model is unavailable, tell the user and stop. Every brief tells a subagent to stop any dev server it started and release any slot it took before handing back.
 
-A brief names each skill to follow by the absolute path of its installed `SKILL.md`: the project's `.agents/skills/<name>/` or the global `~/.agents/skills/<name>/` (`npx skills list` shows both). `spec-review`, `spec-consolidate` and `implement` are user-invoked, so a subagent can only read them. A brief carries what the skill cannot know (the scope, its Decisions, the repository's local setup) and leaves the skill's steps to the skill: a subagent follows a summary of them in place of the skill, and skips what the summary left out.
+A brief names each skill to follow by the absolute path of its installed `SKILL.md`: the project's `.agents/skills/<name>/` or the global `~/.agents/skills/<name>/` (`npx skills list` shows both). `spec-review` and `spec-consolidate` are user-invoked, so a subagent can only read them. A brief carries what the skill cannot know (the scope, its Decisions, the repository's local setup) and leaves the skill's steps to the skill: a subagent follows a summary of them in place of the skill, and skips what the summary left out.
 
 ## Babysit
 
@@ -50,6 +50,6 @@ A handback without the PR line is unfinished. One that says it is waiting on its
    - A BLOCKED case from the environment is noted for the user.
 
    A defect FAIL needs no answer: brief the fixer on those at once (step 6), with your own change decisions, and send it the user's when they arrive. No fixes: go to step 8.
-6. **Fix.** Brief a fixer subagent with each fix as its spec (a FAIL's steps, expected vs actual and screenshot path; a decision with its scenario): follow `implement`, publish with `blast-it`, and babysit it as **Babysit** says. Decisions that arrive later go to the same fixer, on the same PR. Done when its PR is **Settled** with every fix in it.
+6. **Fix.** Brief a fixer subagent with each fix as its spec (a FAIL's steps, expected vs actual and screenshot path; a decision with its scenario): follow `implement` with the fixes as its spec, publish with `blast-it`, and babysit it as **Babysit** says. Decisions that arrive later go to the same fixer, on the same PR. Done when its PR is **Settled** with every fix in it.
 7. **Merge** the fix PR.
 8. **Report** to the user: each PR merged (link and merge commit), review findings applied, the finder's findings from the consolidator's disposition table (applied, discarded, open question, follow-up), the user's decisions, the decisions you made for the user (each marked as yours), test counts (PASS/FAIL/BLOCKED/OBSERVED), fixes shipped, plan corrections, BLOCKED causes, and anything left behind in data or environment.
