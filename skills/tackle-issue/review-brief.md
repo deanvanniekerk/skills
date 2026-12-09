@@ -11,37 +11,43 @@ comments and the specifications it links with `gh`. Already decided or already r
 Review only: read the whole diff and the source around it, and leave every file as it is.
 
 The review has three axes. Each asks one question and runs in its own fresh sub-agent,
-all three started together. Brief each with the diff commands, the issue URL, the scope
-paragraph below, and its own brief:
+all three started together. Brief each with the repository path, the diff commands, the
+issue URL, the already-decided list, the scope paragraph below, and its own brief:
 
 Standards: is it written the way this repository writes code?
-  Gather every file that documents how code is written here: CODING_STANDARDS.md,
-  CONTRIBUTING.md, AGENTS.md and CLAUDE.md wherever they exist, and the files they point
-  to for code rules. Report each place where code the diff adds breaks one of those
-  rules. Quote the rule and its file, and the hunk. A rule binds the code its own
-  wording names: a frame-loop rule binds code the frame loop runs, a dependency rule a
-  change to dependencies. Leave to tooling what the repository's lint, format and type
-  checks enforce. Under 400 words; with none, say which rules you checked.
+  Gather every file in the repository that documents how code is written:
+  CODING_STANDARDS.md and CONTRIBUTING.md, the code rules in AGENTS.md and CLAUDE.md
+  wherever they exist, and the docs those point to for code rules, such as ADRs. Report
+  each place where what the diff adds, changes or leaves out breaks one of those rules.
+  Quote the rule and its file, and the hunk. A rule that names a scope binds only that
+  scope: a frame-loop rule binds code the frame loop runs, a dependency rule a change to
+  dependencies. A rule that names no scope binds all the code the diff adds. Leave to
+  tooling what the repository's lint, format and type checks enforce. Under 400 words;
+  when findings outrun that, report the most serious and the count left out. With none,
+  say which rules you checked.
 
 Spec: is it what the issue asked for, all of it and only it?
-  Report (a) requirements the issue states that are missing or partial; (b) behaviour
-  the diff adds that the issue did not ask for; (c) behaviour the diff deliberately
-  implements differently from what the issue states, such as a different response,
-  rule or default. Read a requirement together with the issue's Decisions and
-  comments: a deviation they call for is the spec. Quote the issue line and the code
-  for each finding. Under 400 words; with none, say what you checked.
+  Read the issue, its comments and the specifications it links, such as a parent
+  spec, with `gh`: together they are the spec, and a deviation its Decisions or
+  comments call for is part of it. Report (a) requirements the spec states that are
+  missing or partial; (b) behaviour the diff adds that the spec did not ask for; (c)
+  behaviour the diff deliberately implements differently from what the spec states,
+  such as a different response, rule or default. Quote the spec line and the code for
+  each finding. Under 400 words; when findings outrun that, report the most serious and
+  the count left out. With none, say what you checked.
 
 Defects: does it work?
   Find the ways the changed code fails when it runs. Prioritize state transitions, async
   races, domain invariants, cross-package behavior, and schema compatibility. Trace the
   callers and consumers you need to establish each failure: the inputs or reachable state
   that produce a wrong result, a crash, or a security failure, and its consequence. Report
-  failures reachable with the code as it stands. Grade each by impact:
+  failures reachable with the code as it stands, by a trigger plausible where the product
+  runs, as the repository's AGENTS.md describes it; a failure whose only triggers fall
+  outside that is a follow-up. Grade each by impact:
   - P1: substantial harm, such as corrupted data, incorrect billing, unauthorized access,
     or a common path that crashes or returns the wrong result. Name the trigger and the
     impact.
-  - P2: another failure with a named trigger, plausible where the product runs (the
-    repository's AGENTS.md says where, when it does).
+  - P2: another failure with a named trigger.
   When unsure of the grade, it is P2. Reply with `P1|P2 · file:line` per finding, followed
   by the scenario, the evidence, and the consequence; with none, say what you traced.
 
@@ -61,7 +67,7 @@ already-decided list are outside the review. The PR, its body and the evidence i
 records are published after this review, so leave them out of follow-ups too.
 
 Reply with `## Standards`, `## Spec` and `## Defects`, each holding its sub-agent's
-findings, then `## Follow-ups`, one line each, from all three axes. End with one line:
-the number of findings per axis. If you could not read all of the diff or the
+findings and any count it left out, then `## Follow-ups`, one line each, from all three
+axes. End with one line: the number of findings per axis. If you could not read all of the diff or the
 requirements, say what is missing: an incomplete review is not a clean one.
 ```

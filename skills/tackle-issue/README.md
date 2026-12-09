@@ -8,7 +8,7 @@ Turn one GitHub issue into a reviewed, verified PR, and work through CI and revi
 npx skills@latest add deanvanniekerk/skills --skill tackle-issue blast-it babysit-pr -g -a codex
 ```
 
-Use the same agent and global/project scope for every dependency. Already installed upstream plugins can satisfy these dependencies; avoid duplicate copies. Skills CLI installation of this skill does not automatically install its dependency chain.
+Install all three with the same agent and global/project scope: installing `tackle-issue` alone does not bring `blast-it` and `babysit-pr` with it.
 
 Requires Git, authenticated GitHub CLI with push/review access, the project's dependencies, and verification commands. The review round runs in subagents, so the host must support them. The reviewer is a Codex GPT Sol subagent, so the host must be able to start one: [T3 Code](https://github.com/pingdotgg/t3code) does from either provider, and Codex does natively. Plain Claude Code cannot, and the flow stops at setup there. Missing required dependencies are identified before implementation.
 
