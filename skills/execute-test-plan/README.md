@@ -18,6 +18,6 @@ The agent starts the apps the plan names. It runs every case through real clicks
 
 ## Expected result
 
-A filled report in the plan’s own template, covering every case. A caller with access to the saved file can request a summary with the path, counts, exceptions, evidence and teardown. It includes a screenshot file for each 📸 case and each failure, plan corrections where the UI differs from the plan, the records it created or edited directly, and its teardown. A case the agent could not drive is BLOCKED with the exact error, never passed from reading code.
+A filled report in the plan's own template, covering every case. A caller with access to the saved file can request a summary with the path, counts, non-PASS results, plan corrections, evidence and teardown. The full report includes a screenshot file for each 📸 case and each failure, plan corrections where the UI differs from the plan, the records it created or edited directly, and its teardown. A case the agent could not drive is BLOCKED with the exact error, never passed from reading code.
 
 See [the example](examples.md) and [agent instructions](SKILL.md). Authored and maintained by Dean van Niekerk; [credits](CREDITS.md), [MIT license](LICENSE.txt).

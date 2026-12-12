@@ -9,7 +9,7 @@ license: MIT
 1. **Read** the plan fully, then start the apps it names. With a lane in your brief, first take that lane's slot as the plan's Environment says; the run is that lane's suites only.
 2. **Run** every case of your run in plan order by driving the app in a browser. Record PASS / FAIL / BLOCKED, and OBSERVED for an observe case, which has no pass/fail. Wrong behaviour is a FAIL; a label or placement that differs from the plan is a plan correction. A case you cannot drive is BLOCKED with the exact error, including a gesture whose timing the device tool cannot hold, such as a simulator double-tap.
 3. **Finish** as below.
-4. **Report** in the plan's report template, saved where the plan or your brief says, and return it as your final message. When a caller requests a summary and can read the saved report, return its path, counts, every exception with case ID, evidence location and teardown state instead.
+4. **Report** in the plan's report template, saved where the plan or your brief says, and return it as your final message. When a caller requests a summary and can read the saved report, return its path, counts, every non-PASS result and plan correction with case ID, evidence location and teardown state instead.
 
 Application code stays unchanged; nothing is committed or pushed. Prefix every record you create with `QA `.
 

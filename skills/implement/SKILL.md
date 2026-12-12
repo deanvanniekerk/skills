@@ -10,7 +10,7 @@ Take one spec from code to a committed, reviewed and verified branch: implementa
 
 ## Inputs
 
-- **Spec:** an issue or ticket URL, a file, or a list of fixes, each with its scenario. Read the issue, its comments and linked specifications with `gh`. Reuse those inputs across phases in this context and refresh them on changes. Its Decisions bind.
+- **Spec:** an issue or ticket URL, a file, or a list of fixes, each with its scenario. Read the issue, its comments and linked specifications with `gh`. Reuse those inputs across phases in this context and refresh them on changes. The spec's Decisions bind.
 - **Branch:** a topic branch holding only this work. On the default branch or a detached HEAD, create one following the repository's naming conventions before changing code. The review's **fixed point** is the branch's merge-base with the default branch, recorded before you change code.
 - **Already decided:** a list from your brief, or nothing.
 
@@ -24,7 +24,7 @@ Make routine implementation choices from the spec and the repository's guidance,
 
 Wait for your own long-running commands: run one that outlasts a single tool call in the background and wait on it with your harness's own way of waiting for background work.
 
-**Verification.** Between steps, run only what the change touches: the affected tests and the typecheck. After simplifying, pruning or fixing, rerun the affected checks when code, tests, dependencies or environment changed, or a result is uncertain. Reuse a passing result for an unchanged step. Keep successful logs to counts and status, retain full failures for diagnosis and preserve the command’s exit status. Always run full verification at the end on the branch with the default branch merged in.
+**Verification.** Between steps, run only what the change touches: the affected tests and the typecheck. After simplifying, pruning or fixing, rerun the affected checks when code, tests, dependencies or environment changed, or a result is uncertain. Reuse a passing result for an unchanged step. Keep successful logs to counts and status, retain full failures for diagnosis and preserve the command's exit status. Always run full verification at the end on the branch with the default branch merged in.
 
 ## 1. Implement, simplify, and prune
 
@@ -36,7 +36,7 @@ Prune the tests you added or changed; when `prune-tests` is installed, judge the
 
 ## 2. Review
 
-Commit the work first: the reviewer compares committed `HEAD` with the fixed point. Then run one review round with one reviewer, briefed to follow the `code-review` skill at the absolute path of its installed `SKILL.md`, with the repository path, fixed point, committed head SHA, spec reference and already-decided list. Send only requirements unavailable at the reference. The reviewer returns findings privately. If review coverage is incomplete, resolve the gap before sign-off or report the blocker. A missing required axis is never a clean result.
+Commit the work first: the reviewer compares committed `HEAD` with the fixed point. Then run one review round with one reviewer, briefed to follow the `code-review` skill at the absolute path of its installed `SKILL.md`, with the repository path, fixed point, committed head SHA, spec reference and already-decided list. Send only requirements unavailable at the reference. The reviewer returns findings privately. If coverage is incomplete, request only the missing independent review on the same pinned range as part of this round. Use a fresh reviewer where the host requires it. Never fill the gap yourself. If the range changed or a gap remains, report the blocker and stop.
 
 A diff that is only comments, formatting, or prose that changes no procedure skips the round; say so in the report.
 

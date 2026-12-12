@@ -30,6 +30,6 @@ Without a spec, the Spec axis is skipped and the report says so. [`implement`](.
 
 ## Expected result
 
-`## Standards`, `## Spec`, `## Defects` and `## Follow-ups`, then the number of findings per axis, or what could not be read.
+`## Standards`, `## Spec`, `## Defects` and `## Follow-ups`, then the pinned range, counts and coverage per axis, including gaps and reasons for skips.
 
 [Agent instructions](SKILL.md) · [Credits](CREDITS.md) · [Dean's MIT license](LICENSE.txt) · [Matt Pocock's MIT notice](LICENSE-MATT-POCOCK.txt)
