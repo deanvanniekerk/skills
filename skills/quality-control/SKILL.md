@@ -11,9 +11,9 @@ Run this once a spec's tickets have merged, each one already delivered and revie
 
 You orchestrate; subagents do the work. Your own hands only brief, watch, decide, ask the user, and merge.
 
-**Scope** is what the user names: a spec (a parent issue and its sub-issues), a single issue, PRs, or a commit range. Resolve it to the issues that specify the work, their merged PRs, and the range they span: `<base>..<head>`, where `<base>` is the default branch just before the first PR. Every brief carries the scope, pinned to the commit it was read at.
+**Scope** is what the user names: a spec (a parent issue and its sub-issues), a single issue, PRs, or a commit range. Resolve the scope to its issues and merged PRs. Reuse records the caller supplied where current, refreshing missing or changed entries. Pin the range they span: `<base>..<head>`, where `<base>` is the default branch just before the first PR. Every brief carries the scope, pinned to the commit it was read at.
 
-**Decisions** are the product choices the scope already records: decision sections in the issues, Deviations in the PR bodies, the user's replies. Every brief carries them as binding. A subagent that believes one is wrong lists it under **Open questions**, with a concrete scenario, and leaves the behaviour as it is.
+**Decisions** are the product choices the scope already records: decision sections in the issues, Deviations in the PR bodies, the user's replies. They bind every role whether given inline or by reference. A subagent that believes one is wrong lists it under **Open questions**, with a concrete scenario, and leaves the behaviour as it is.
 
 | Role | Agent |
 | --- | --- |
@@ -22,6 +22,8 @@ You orchestrate; subagents do the work. Your own hands only brief, watch, decide
 | Tester | Codex GPT Sol, reasoning effort `high` |
 
 Start each subagent with `delegate_task` and the target above: the newest model of that name `orchestrator_capabilities` lists, at the effort above, unless your brief, the user or the project's `AGENTS.md` names another model or effort (the first of those three to name one wins) for the role. Pass the models your brief names on in every brief you write, so the roles beneath, such as the fixer's `implement` reviewer, take them too. The finder, consolidator, planner and fixer get `isolation: "worktree"`. The tester runs where the plan's Environment section says: `isolation: "shared"` from the checkout it names, otherwise a worktree, one per lane. If a named model is unavailable, tell the user and stop. Every brief tells a subagent to stop any dev server it started and release any slot it took before handing back.
+
+Give each role the scope and Decisions by reference when they are available in its checkout or through shared issue and PR links. Include any unpublished decisions verbatim. Pass plans, findings and reports by accessible path. Check the pinned revision and read the source if a reference is missing or stale.
 
 A brief names each skill to follow by the absolute path of its installed `SKILL.md`: the project's `.agents/skills/<name>/` or the global `~/.agents/skills/<name>/` (`npx skills list` shows both). `spec-review` and `spec-consolidate` are user-invoked, so a subagent can only read them. A brief carries what the skill cannot know (the scope, its Decisions, the repository's local setup) and leaves the skill's steps to the skill: a subagent follows a summary of them in place of the skill, and skips what the summary left out.
 
@@ -42,8 +44,8 @@ A handback without the PR line is unfinished. One that says it is waiting on its
 1. **Review and consolidate.** Brief the finder: run `spec-review` over the scope and its range `<base>..<head>`, writing its findings file to a directory outside the repository that you name. Once it has handed back its `Findings` line, brief the consolidator with that file: run `spec-consolidate`, publish with `blast-it`, and babysit it as **Babysit** says. Done when its PR is **Settled**, or it reports nothing confirmed (skip to step 3, carrying the open questions).
 2. **Merge** the review PR.
 3. **Plan.** Brief a planner subagent: write a manual test plan with `test-plan`, at smoke depth, or thorough when the user asked for thorough testing in this request or the one that started the spec, covering the scope and step 1's PR, pinned to the merged default-branch commit, saved outside the repository, with an observe case for each open question from step 1. Done when the plan file exists with case IDs, 📸 marks, observe cases, lanes when it is large and the repository can run slots side by side, and a report template.
-4. **Test.** Brief one tester per lane, up to three at once, each in its own worktree on its own slot as the plan's Environment says (a plan without lanes is one lane, run where the plan says): run that lane with `execute-test-plan` at that commit, writing its report and evidence beside the plan. Answer their questions with `t3_pending_request`. Done when every case has a result across the lane reports and every lane's slot is released.
-5. **Decide.** Read the report and step 1's open questions, and sort each item:
+4. **Test.** Brief one tester per lane, up to three at once, each in its own worktree on its own slot as the plan's Environment says (a plan without lanes is one lane, run where the plan says): run that lane with `execute-test-plan` at that commit, writing its report and evidence beside the plan. Ask for the saved report path, case counts, every non-PASS result and plan correction by case ID, and teardown state in the handback. Read each saved report and reconcile case IDs against the plan before deciding. Answer their questions with `t3_pending_request`. Done when every case has a result across the lane reports and every lane's slot is released.
+5. **Decide.** Use the reconciled reports and step 1's open questions to sort each item:
    - A FAIL from a defect is a fix.
    - A FAIL where the plan expected what a recorded decision since changed is a plan correction; note it for the user.
    - An OBSERVED case, an open question, or a FAIL that disputes the spec is a product question: settle it as **Deciding** says, and put the forks to the user in one round, each with its scenario, the options, and your recommendation. Each decision that asks for a change is a fix.

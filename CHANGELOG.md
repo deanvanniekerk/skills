@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reviewers now report coverage against pinned commits. The lead checks findings and fills gaps without repeating the entire review. Implementation reuses unchanged intermediate checks and still requires independent coverage and final verification.
+- Delegated work passes reports by reference where accessible. Before merging a ticket, the orchestrator reads the latest PR body to catch edits made without a push.
+
 - `implement`, `tackle-spec`, `quality-control`: a role's effort, fixed at `high` until now, can be overridden like its model, and the brief that started the skill can name either. The brief wins over the user, and the user over `AGENTS.md`. Each skill passes the models its brief names on in the briefs it writes, so an orchestrator above them can set every role's model and effort for a whole run.
 - Whole-collection review of how the skills call one another:
   - `implement` ends its report with **Deviations** and **Follow-ups**, and `tackle-issue` and the `quality-control` fixer carry both into the PR body. `spec-review` reads them, and `tackle-spec` and `quality-control` report them. Before this, a declined finding outside the issue was never seen again.
