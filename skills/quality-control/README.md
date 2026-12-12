@@ -4,7 +4,7 @@ Put a spec through a full quality pass with one command, once its tickets have m
 
 1. A Codex GPT Sol subagent runs `spec-review` over the spec's merged range and writes what it finds to a file: the code the tickets duplicated, what does not fit the codebase, and the bugs where tickets meet. A Claude Opus subagent runs `spec-consolidate` on that file: it merges the shared findings, checks each against the code, applies the confirmed ones, opens a PR, and fixes what review and CI raise; the orchestrator watches it and merges it once settled.
 2. Another Opus subagent writes a manual test plan: a smoke plan of about 20 cases in one lane by default, or a thorough one when you ask for thorough testing, split into up to three lanes when it is large and the repository can run local slots side by side.
-3. A GPT Sol subagent per lane runs that plan in a browser, each on its own slot, which it releases when done, with no data restore.
+3. A GPT Sol subagent per lane runs that plan in a browser, each on its own slot, which it releases when done, with no data restore. The orchestrator reads the saved reports and matches every case ID to the plan.
 4. The orchestrator decides open questions and observations with a clear route itself, and puts the real forks to you in one round, in a message.
 5. If the run found failures, another Opus subagent starts fixing them at once, and the changes you ask for follow it. It opens a PR and fixes what review and CI raise; the orchestrator watches it and merges it once settled.
 

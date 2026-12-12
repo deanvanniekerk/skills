@@ -42,7 +42,7 @@ A ticket whose body is published starts as soon as it is ready; it does not wait
 2. **Tackle.** Brief an implementer subagent: follow `tackle-issue` on the ticket in its delegated mode, so it makes one follow-up pass and hands the PR back for you to watch. Its **Decisions** bind; the rest of the body is a plan, and where the code shows the plan wrong, the implementer departs from it and lists why under **Deviations** in the PR body. The ticket ships as one PR. Split it only when the user wants to read the PR by hand, and then stack the parts so each starts as soon as the one before is published. The implementer stops any dev server it started and releases any slot it took, leaves the merge to you, and ends with `PR <url>, head <sha>, checks and reviews <state>`.
 3. **Merge** the PR once settled. Confirm the merge closed the ticket; if it did not, close it with a comment naming the PR.
 
-After each merge, start whichever tickets became ready.
+When checking settlement, read the PR body once for that revision. Keep the ticket’s Decisions, PR Deviations and Follow-ups with its issue, PR, head and merge SHA for quality control and reporting. Pass dependent tickets just the entries that affect them. Refresh changed or missing records. After each merge, start whichever tickets became ready.
 
 ## After the last ticket
 

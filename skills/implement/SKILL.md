@@ -10,7 +10,7 @@ Take one spec from code to a committed, reviewed and verified branch: implementa
 
 ## Inputs
 
-- **Spec:** an issue or ticket URL, a file, or a list of fixes, each with its scenario. Read an issue's comments and the specifications it links with `gh`. Its Decisions bind.
+- **Spec:** an issue or ticket URL, a file, or a list of fixes, each with its scenario. Read the issue, its comments and linked specifications with `gh`. Reuse those inputs across phases in this context and refresh them on changes. Its Decisions bind.
 - **Branch:** a topic branch holding only this work. On the default branch or a detached HEAD, create one following the repository's naming conventions before changing code. The review's **fixed point** is the branch's merge-base with the default branch, recorded before you change code.
 - **Already decided:** a list from your brief, or nothing.
 
@@ -24,25 +24,25 @@ Make routine implementation choices from the spec and the repository's guidance,
 
 Wait for your own long-running commands: run one that outlasts a single tool call in the background and wait on it with your harness's own way of waiting for background work.
 
-**Verification.** Between steps, run only what the change touches: the affected tests and the typecheck. The repository's full verification runs once, at the end, on the branch with the default branch merged in: that merged result is what lands.
+**Verification.** Between steps, run only what the change touches: the affected tests and the typecheck. After simplifying, pruning or fixing, rerun the affected checks when code, tests, dependencies or environment changed, or a result is uncertain. Reuse a passing result for an unchanged step. Keep successful logs to counts and status, retain full failures for diagnosis and preserve the command’s exit status. Always run full verification at the end on the branch with the default branch merged in.
 
 ## 1. Implement, simplify, and prune
 
 Implement the spec, testing at the public boundaries the change crosses. Run the affected tests and the typecheck as you go.
 
-Simplify the changed code: reuse the existing helpers it duplicates, collapse indirection, remove speculative generality, and keep logic at the altitude of its neighbors. Every cleanup is behavior-preserving and stays within the spec's files; record a cleanup that wants to reach further as a follow-up. Rerun the affected tests.
+Simplify the changed code: reuse the existing helpers it duplicates, collapse indirection, remove speculative generality, and keep logic at the altitude of its neighbors. Every cleanup is behavior-preserving and stays within the spec's files; record a cleanup that wants to reach further as a follow-up.
 
-Prune the tests you added or changed; when `prune-tests` is installed, judge them by the **Rubric** in its `SKILL.md`, keeping to the tests this change added or changed. Delete a test whose only signal is churn or a failure another test already catches at the boundary that matters: a render that checks no contract, an assertion on a mock's own return value, a prop echoed back. Keep every test of behavior, a past bug, a contract, or logic with an independently known result. Rerun the affected tests.
+Prune the tests you added or changed; when `prune-tests` is installed, judge them by the **Rubric** in its `SKILL.md`, keeping to the tests this change added or changed. Delete a test whose only signal is churn or a failure another test already catches at the boundary that matters: a render that checks no contract, an assertion on a mock's own return value, a prop echoed back. Keep every test of behavior, a past bug, a contract, or logic with an independently known result.
 
 ## 2. Review
 
-Commit the work first: the reviewer compares committed `HEAD` with the fixed point. Then run one review round with one reviewer, briefed to follow the `code-review` skill at the absolute path of its installed `SKILL.md`, with the repository path, the fixed point, the spec, and the already-decided list. Its findings come back to you; nothing is posted anywhere.
+Commit the work first: the reviewer compares committed `HEAD` with the fixed point. Then run one review round with one reviewer, briefed to follow the `code-review` skill at the absolute path of its installed `SKILL.md`, with the repository path, fixed point, committed head SHA, spec reference and already-decided list. Send only requirements unavailable at the reference. The reviewer returns findings privately. If review coverage is incomplete, resolve the gap before sign-off or report the blocker. A missing required axis is never a clean result.
 
 A diff that is only comments, formatting, or prose that changes no procedure skips the round; say so in the report.
 
 ## 3. Fix and verify
 
-Verify each finding against the code. Fix one that is real and within the spec: a defect, a requirement missing or wrongly built, or a breach of a rule the repository documents in the code the change adds. Every P1 that holds up and falls within the spec is fixed. Make the smallest change that removes it; a fix that deletes or narrows code beats one that adds a guard. Decline the rest with its reason, as a follow-up: a rare path outside the spec, a test that pins nothing, extra compatibility, a small cost. Rerun the affected tests and commit. The round runs once: read your own fixes rather than sending them back for review.
+Verify each finding against the code. Fix one that is real and within the spec: a defect, a requirement missing or wrongly built, or a breach of a rule the repository documents in the code the change adds. Every P1 that holds up and falls within the spec is fixed. Make the smallest change that removes it; a fix that deletes or narrows code beats one that adds a guard. Decline the rest with its reason, as a follow-up: a rare path outside the spec, a test that pins nothing, extra compatibility, a small cost. Rerun affected checks on the fixes and commit. The round runs once: read your own fixes rather than sending them back for review.
 
 Then merge the default branch and run the full verification.
 

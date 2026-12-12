@@ -6,7 +6,7 @@ license: MIT
 
 # Code Review
 
-Review only: read the whole diff and the source around it, and leave every file as it is.
+Leave every file as it is. Each active axis reads the whole diff and the surrounding source. The lead checks coverage and reconciles findings.
 
 ## Inputs
 
@@ -18,11 +18,11 @@ Take these from your brief or the user's request:
 
 ## 1. Pin the change
 
-Check that the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. The diff is `git diff <fixed-point>...HEAD` and the commits `git log <fixed-point>..HEAD --oneline`. A bad ref or an empty diff stops the review here.
+Resolve the fixed point and HEAD to commit SHAs. If the supplied head differs from HEAD, stop and report both. Use the pinned SHAs throughout. Check `git diff --name-status <fixed>...<head>` and `git log <fixed>..<head> --oneline`. A bad ref or an empty diff stops the review here. Give each axis the pinned `git diff <fixed>...<head>` command and the spec reference. Fetch issue text once per context. Never paste a patch into a brief.
 
 ## 2. Run the three axes
 
-Each axis asks one question and runs in its own fresh sub-agent, all three started together on your own model and reasoning effort. If you cannot start sub-agents, run the axes one after another yourself, each from its brief alone, and say so in the report. When none of CODING_STANDARDS.md, CONTRIBUTING.md, AGENTS.md or CLAUDE.md exists, skip Standards and say so. Brief each axis with the repository path, the diff commands, the spec, the already-decided list, the **Scope** section, and its own brief:
+Each axis asks one question and runs in its own fresh sub-agent, all three started together on your own model and reasoning effort. If you cannot start sub-agents, read the complete change yourself once, run each applicable brief separately over it and disclose the fallback. When none of CODING_STANDARDS.md, CONTRIBUTING.md, AGENTS.md or CLAUDE.md exists, skip Standards and say so. Brief each axis with the repository path, the diff commands, the spec reference or inline requirements, the already-decided list, the **Scope** section, and its own brief. Each checks the pinned head, reads the patch in file ranges if output is truncated and confirms full coverage or names unread files, missing inputs or unexamined hunks. Each reports its coverage in one line alongside its findings. Leave full verification to the implementer. Run focused checks when needed to prove a finding.
 
 **Standards: is it written the way this repository writes code?**
 > Gather every file in the repository that documents how code is written: CODING_STANDARDS.md and CONTRIBUTING.md, the code rules in AGENTS.md and CLAUDE.md wherever they exist, and the docs those point to for code rules, such as ADRs. Report each place where what the diff adds, changes or leaves out breaks one of those rules. Quote the rule and its file, and the hunk. A rule that names a scope binds only that scope: a frame-loop rule binds code the frame loop runs, a dependency rule a change to dependencies. A rule that names no scope binds all the code the diff adds. Leave to tooling what the repository's lint, format and type checks enforce. Under 400 words; when findings outrun that, report the most serious and the count left out. With none, say which rules you checked.
@@ -42,6 +42,8 @@ Each axis asks one question and runs in its own fresh sub-agent, all three start
 Scope is the spec, on every axis: a Standards or Spec finding bears on a requirement the spec states or on code the diff adds; a Defects finding on code the diff adds or behavior it changes. These are follow-ups, not findings: a defect in behavior the diff leaves as it was, a path the spec never reaches, compatibility the spec does not ask for (such as an old client against the new server, unless the repository documents that they deploy separately), and a design you would prefer. Style, wording, extra test coverage without a demonstrated gap, a description of what the diff does, and anything on the already-decided list are outside the review. A PR, its body and the evidence it records are published after the review, so leave them out of follow-ups too.
 
 ## 3. Report
+
+Match each axis report to the pinned range and changed files. Read the source, requirements and callers needed to verify findings, resolve conflicts and fill gaps. Skip a fourth full pass when coverage is complete. Cover a missing axis yourself or mark the review incomplete. A changed HEAD, missing evidence or truncated input that you cannot resolve must be reported as incomplete.
 
 Each finding has one owner: the axis whose evidence it rests on. A quoted rule is Standards. A quoted spec line is Spec. A trace from a trigger to a wrong result is Defects. When two axes report the same site, keep the finding under its owner and replace the other entry with `Also under <owner>: file:line`.
 

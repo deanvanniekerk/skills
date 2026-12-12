@@ -18,6 +18,8 @@ Requires Git, authenticated GitHub CLI with push/review access, the project's de
 
 The issue number resolves against the current repository; use a full issue URL to disambiguate. The issue needs enough acceptance criteria to distinguish correct implementation from a plausible guess.
 
+In delegated mode the implementer hands back one combined report with the PR link, head, checks, review outcomes, and any impact on later tickets. The PR holds the full Deviations and Follow-ups.
+
 ## The sequence
 
 ```text

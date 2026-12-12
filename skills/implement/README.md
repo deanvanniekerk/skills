@@ -25,7 +25,7 @@ spec → implement → simplify → prune → commit → one code-review round (
      → fix what holds up → merge default branch → full verify
 ```
 
-Simplification is a behavior-preserving cleanup of the changed code. Pruning removes new tests that detect nothing a regression would break, so the reviewer sees the cleaned diff. The review round runs once: a Codex GPT Sol reviewer follows [`code-review`](../code-review/README.md) over the committed change. A finding is fixed when it is real and within the spec; the rest is declined with a reason and listed as a follow-up. Between steps only the affected tests and the typecheck run; the full verification runs once, on the head with the default branch merged in. It never pushes: publishing is the caller's.
+Simplification is a behavior-preserving cleanup of the changed code. Pruning removes new tests that detect nothing a regression would break, so the reviewer sees the cleaned diff. The review round runs once: a Codex GPT Sol reviewer follows [`code-review`](../code-review/README.md) over the committed change. A finding is fixed when it is real and within the spec; the rest is declined with a reason and listed as a follow-up. Between steps only the affected tests and the typecheck run. Unchanged steps can reuse passing checks. Incomplete review blocks sign-off. The full verification runs once, on the head with the default branch merged in. It never pushes: publishing is the caller's.
 
 ## Expected result
 

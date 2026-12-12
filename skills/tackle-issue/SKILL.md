@@ -28,8 +28,8 @@ Apply `blast-it` to the scoped work. It reuses existing commits when the worktre
 
 Apply `babysit-pr` until the PR is ready.
 
-**Delegated mode.** When an orchestrator briefs you to hand the PR back for it to watch, as `tackle-spec` does, follow-up is `babysit-pr`'s one pass.
+**Delegated mode.** When an orchestrator briefs you to hand the PR back for it to watch, as `tackle-spec` does, follow-up is `babysit-pr`'s one pass. Give one combined report. State the outcome, verification, review dispositions by axis and any blockers. Link the PR’s Deviations and Follow-ups, highlighting any that affect another ticket. Include the details inline if the parent cannot read the PR. End with `PR <url>, head <sha>, checks and reviews <state>`.
 
 ## Completion
 
-Finish when the PR is ready by `babysit-pr`'s definition; in delegated mode, when the one pass is pushed. Report the issue, PR URL, head SHA, checks, and `implement`'s report. State the phase and reason if blocked. Leave the merge to its own request.
+Finish when the PR is ready by `babysit-pr`'s definition; in delegated mode, when the one pass is pushed. Outside delegated mode report the issue, PR URL, head SHA, checks, and `implement`'s report. State the phase and reason if blocked. Leave the merge to its own request.
