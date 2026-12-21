@@ -9,11 +9,13 @@ license: MIT
 Take one PR to **ready**, on its latest head:
 
 - checks pass, or the repository has none;
-- the automated reviews that run on their own have finished; a repository whose last five merged PRs carry no review, comment or reaction from a bot has none to wait for;
+- the automated review has finished once on the PR, as **One review** says; a repository whose last five merged PRs carry no review, comment or reaction from a bot has none to wait for;
 - every review thread is answered and resolved;
 - the head contains the default branch, and GitHub reports it mergeable.
 
 Merging stays a separate request.
+
+**One review.** A review bot such as Codex reviews a PR once, on its own when the PR opens or leaves draft, and that one review stands for every later head. A fix pushed in answer to it, or a merge of the default branch, is yours to read and the checks' to verify. Each `@codex review` comment, or any other request to a review bot, starts another paid run, so post none: not to start the first review, not after a fix, not for a new head, and not when the review seems slow. A review that never arrives goes in your report.
 
 ## A pass
 
