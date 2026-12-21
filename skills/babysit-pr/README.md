@@ -1,6 +1,6 @@
 # Babysit PR
 
-Stay with a pull request until it is ready to merge: checks pass, the automated reviews have finished, every review thread is answered and resolved, and the head contains the default branch.
+Stay with a pull request until it is ready to merge: checks pass, the automated review has finished once (a review bot such as Codex reviews each PR once, and is never asked for another), every review thread is answered and resolved, and the head contains the default branch.
 
 ## Install
 

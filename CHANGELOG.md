@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `babysit-pr`, `quality-control`: a review bot such as Codex reviews a PR once, on its own when it opens or leaves draft, and that review stands for every later head. Agents rely on it and never request a bot review. A review that failed or never started stops `babysit-pr` with the PR blocked, unmerged. Briefs that wanted a Codex review on the current head had agents posting `@codex review` after each push, 57 extra paid runs across 41 PRs in three repositories over two weeks.
 - Reviewers now report coverage against pinned commits. The lead checks findings and fills gaps without repeating the entire review. Implementation reuses unchanged intermediate checks and still requires independent coverage and final verification.
 - Delegated work passes reports by reference where accessible. Before merging a ticket, the orchestrator reads the latest PR body to catch edits made without a push.
 
